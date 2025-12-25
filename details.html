@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Glass Real Estate UI</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+  @media (min-width:640px){ body{display:none} }
+  ::-webkit-scrollbar{display:none}
+
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+    background:
+      radial-gradient(circle at top, #fdfcff 0%, #eef1f5 40%, #e9ecf1 100%);
+  }
+
+  .glass{
+    background:rgba(255,255,255,.22);
+    backdrop-filter:blur(28px);
+    -webkit-backdrop-filter:blur(28px);
+    border:1px solid rgba(255,255,255,.35);
+  }
+
+  .glass-dark{
+    background:rgba(0,0,0,.35);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.25);
+  }
+
+  .card{
+    border-radius:28px;
+    box-shadow:0 25px 60px rgba(0,0,0,.12);
+  }
+</style>
+</head>
+
+<body class="min-h-screen">
+
+<!-- ================= MOBILE NAVBAR ================= -->
+<div class="fixed top-3 left-1/2 -translate-x-1/2 w-[95%] z-[1000] glass rounded-3xl px-4 py-3 shadow-md">
+  <div class="flex items-center justify-between">
+    <img src="imgg/Evera Development.png" class="h-10 object-contain"/>
+    <div class="flex items-center gap-4 text-[20px] text-gray-900">
+      <i class="fa-brands fa-whatsapp"></i>
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <i class="fa-solid fa-phone"></i>
+      <i class="fa-solid fa-bars"></i>
+    </div>
+  </div>
+
+  <div class="flex gap-6 overflow-x-auto mt-3 text-sm text-gray-800">
+    <a>Buy</a><a>Rent</a><a>Projects</a><a>Developers</a><a>Blog</a>
+  </div>
+</div>
+
+<div class="pt-[130px] px-5">
+
+<!-- ================= SEARCH ================= -->
+<div onclick="openSearch()"
+     class="glass rounded-full px-5 py-4 flex items-center gap-4 shadow-lg">
+
+  <i class="fa-solid fa-magnifying-glass text-gray-600"></i>
+
+  <div id="searchText">
+    <div class="text-sm font-semibold">Find Your New</div>
+    <div class="text-xs text-gray-500">Properties & More</div>
+  </div>
+
+  <input id="searchInput"
+         class="hidden bg-transparent outline-none text-sm w-full"/>
+
+  <i class="fa-solid fa-sliders ml-auto text-gray-700"></i>
+</div>
+
+<!-- ================= TABS ================= -->
+<div class="flex gap-3 mt-5 overflow-x-auto">
+  <button class="glass px-6 py-2 rounded-full text-sm font-medium flex gap-2 items-center">
+    <i class="fa-solid fa-house"></i> Home
+  </button>
+  <button class="glass px-6 py-2 rounded-full text-sm flex gap-2">
+    <i class="fa-solid fa-hotel"></i> Hotel
+  </button>
+  <button class="glass px-6 py-2 rounded-full text-sm flex gap-2">
+    <i class="fa-solid fa-building"></i> Apartment
+  </button>
+  <button class="glass px-6 py-2 rounded-full text-sm flex gap-2">
+    <i class="fa-solid fa-building"></i> Apartment
+  </button>
+  <button class="glass px-6 py-2 rounded-full text-sm flex gap-2">
+    <i class="fa-solid fa-building"></i> Apartment
+  </button>
+  <button class="glass px-6 py-2 rounded-full text-sm flex gap-2">
+    <i class="fa-solid fa-building"></i> Apartment
+  </button>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<div class="mt-8 space-y-6 pb-32">
+
+<div class="flex justify-between">
+  <h2 class="font-semibold text-lg">Top Properties</h2>
+  <span class="text-sm text-gray-500">See all</span>
+</div>
+
+<!-- ================= CARD ================= -->
+<div class="glass card overflow-hidden group">
+
+  <div class="relative">
+    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800"
+         class="h-56 w-full object-cover group-hover:scale-110 transition duration-700"/>
+
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+
+    <span class="absolute top-4 left-4 glass-dark text-white text-xs px-4 py-1.5 rounded-full">
+      OFF 15%
+    </span>
+
+    <button class="absolute top-4 right-4 w-10 h-10 glass-dark rounded-full flex items-center justify-center">
+      <i class="fa-regular fa-heart text-white"></i>
+    </button>
+  </div>
+
+  <div class="p-6 space-y-4">
+    <div class="flex justify-between">
+      <h3 class="font-semibold text-sm">24 Oak Street, London</h3>
+      <span class="font-bold">$28.6k</span>
+    </div>
+
+    <div class="grid grid-cols-4 text-xs text-gray-600">
+      <div class="flex flex-col items-center"><i class="fa-solid fa-layer-group"></i>1 Floor</div>
+      <div class="flex flex-col items-center"><i class="fa-solid fa-bed"></i>4 Beds</div>
+      <div class="flex flex-col items-center"><i class="fa-solid fa-bath"></i>2 Bath</div>
+      <div class="flex flex-col items-center text-yellow-500"><i class="fa-solid fa-star"></i>5.0</div>
+    </div>
+  </div>
+</div>
+<div class="glass card overflow-hidden group">
+
+  <div class="relative">
+    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800"
+         class="h-56 w-full object-cover group-hover:scale-110 transition duration-700"/>
+
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+
+    <span class="absolute top-4 left-4 glass-dark text-white text-xs px-4 py-1.5 rounded-full">
+      OFF 15%
+    </span>
+
+    <button class="absolute top-4 right-4 w-10 h-10 glass-dark rounded-full flex items-center justify-center">
+      <i class="fa-regular fa-heart text-white"></i>
+    </button>
+  </div>
+
+  <div class="p-6 space-y-4">
+    <div class="flex justify-between">
+      <h3 class="font-semibold text-sm">24 Oak Street, London</h3>
+      <span class="font-bold">$28.6k</span>
+    </div>
+
+    <div class="grid grid-cols-4 text-xs text-gray-600">
+      <div class="flex flex-col items-center"><i class="fa-solid fa-layer-group"></i>1 Floor</div>
+      <div class="flex flex-col items-center"><i class="fa-solid fa-bed"></i>4 Beds</div>
+      <div class="flex flex-col items-center"><i class="fa-solid fa-bath"></i>2 Bath</div>
+      <div class="flex flex-col items-center text-yellow-500"><i class="fa-solid fa-star"></i>5.0</div>
+    </div>
+  </div>
+</div>
+<div class="glass card overflow-hidden group">
+
+  <div class="relative">
+    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800"
+         class="h-56 w-full object-cover group-hover:scale-110 transition duration-700"/>
+
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+
+    <span class="absolute top-4 left-4 glass-dark text-white text-xs px-4 py-1.5 rounded-full">
+      OFF 15%
+    </span>
+
+    <button class="absolute top-4 right-4 w-10 h-10 glass-dark rounded-full flex items-center justify-center">
+      <i class="fa-regular fa-heart text-white"></i>
+    </button>
+  </div>
+
+  <div class="p-6 space-y-4">
+    <div class="flex justify-between">
+      <h3 class="font-semibold text-sm">24 Oak Street, London</h3>
+      <span class="font-bold">$28.6k</span>
+    </div>
+
+    <div class="grid grid-cols-4 text-xs text-gray-600">
+      <div class="flex flex-col items-center"><i class="fa-solid fa-layer-group"></i>1 Floor</div>
+      <div class="flex flex-col items-center"><i class="fa-solid fa-bed"></i>4 Beds</div>
+      <div class="flex flex-col items-center"><i class="fa-solid fa-bath"></i>2 Bath</div>
+      <div class="flex flex-col items-center text-yellow-500"><i class="fa-solid fa-star"></i>5.0</div>
+    </div>
+  </div>
+</div>
+<div class="glass card overflow-hidden group">
+
+  <div class="relative">
+    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800"
+         class="h-56 w-full object-cover group-hover:scale-110 transition duration-700"/>
+
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+
+    <span class="absolute top-4 left-4 glass-dark text-white text-xs px-4 py-1.5 rounded-full">
+      OFF 15%
+    </span>
+
+    <button class="absolute top-4 right-4 w-10 h-10 glass-dark rounded-full flex items-center justify-center">
+      <i class="fa-regular fa-heart text-white"></i>
+    </button>
+  </div>
+
+  <div class="p-6 space-y-4">
+    <div class="flex justify-between">
+      <h3 class="font-semibold text-sm">24 Oak Street, London</h3>
+      <span class="font-bold">$28.6k</span>
+    </div>
+
+    <div class="grid grid-cols-4 text-xs text-gray-600">
+      <div class="flex flex-col items-center"><i class="fa-solid fa-layer-group"></i>1 Floor</div>
+      <div class="flex flex-col items-center"><i class="fa-solid fa-bed"></i>4 Beds</div>
+      <div class="flex flex-col items-center"><i class="fa-solid fa-bath"></i>2 Bath</div>
+      <div class="flex flex-col items-center text-yellow-500"><i class="fa-solid fa-star"></i>5.0</div>
+    </div>
+  </div>
+</div>
+<div class="glass card overflow-hidden group">
+
+  <div class="relative">
+    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800"
+         class="h-56 w-full object-cover group-hover:scale-110 transition duration-700"/>
+
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+
+    <span class="absolute top-4 left-4 glass-dark text-white text-xs px-4 py-1.5 rounded-full">
+      OFF 15%
+    </span>
+
+    <button class="absolute top-4 right-4 w-10 h-10 glass-dark rounded-full flex items-center justify-center">
+      <i class="fa-regular fa-heart text-white"></i>
+    </button>
+  </div>
+
+  <div class="p-6 space-y-4">
+    <div class="flex justify-between">
+      <h3 class="font-semibold text-sm">24 Oak Street, London</h3>
+      <span class="font-bold">$28.6k</span>
+    </div>
+
+    <div class="grid grid-cols-4 text-xs text-gray-600">
+      <div class="flex flex-col items-center"><i class="fa-solid fa-layer-group"></i>1 Floor</div>
+      <div class="flex flex-col items-center"><i class="fa-solid fa-bed"></i>4 Beds</div>
+      <div class="flex flex-col items-center"><i class="fa-solid fa-bath"></i>2 Bath</div>
+      <div class="flex flex-col items-center text-yellow-500"><i class="fa-solid fa-star"></i>5.0</div>
+    </div>
+  </div>
+</div>
+<div class="glass card overflow-hidden group">
+
+  <div class="relative">
+    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800"
+         class="h-56 w-full object-cover group-hover:scale-110 transition duration-700"/>
+
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+
+    <span class="absolute top-4 left-4 glass-dark text-white text-xs px-4 py-1.5 rounded-full">
+      OFF 15%
+    </span>
+
+    <button class="absolute top-4 right-4 w-10 h-10 glass-dark rounded-full flex items-center justify-center">
+      <i class="fa-regular fa-heart text-white"></i>
+    </button>
+  </div>
+
+  <div class="p-6 space-y-4">
+    <div class="flex justify-between">
+      <h3 class="font-semibold text-sm">24 Oak Street, London</h3>
+      <span class="font-bold">$28.6k</span>
+    </div>
+
+    <div class="grid grid-cols-4 text-xs text-gray-600">
+      <div class="flex flex-col items-center"><i class="fa-solid fa-layer-group"></i>1 Floor</div>
+      <div class="flex flex-col items-center"><i class="fa-solid fa-bed"></i>4 Beds</div>
+      <div class="flex flex-col items-center"><i class="fa-solid fa-bath"></i>2 Bath</div>
+      <div class="flex flex-col items-center text-yellow-500"><i class="fa-solid fa-star"></i>5.0</div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- ================= BOTTOM BAR ================= -->
+<div class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[60%] glass rounded-full py-4 flex justify-around shadow-2xl">
+  <i class="fa-solid fa-house text-purple-700"></i>
+  <i class="fa-regular fa-heart text-gray-700"></i>
+  <i class="fa-solid fa-gear text-gray-700"></i>
+  <i class="fa-regular fa-comment text-gray-700"></i>
+</div>
+
+<script>
+function openSearch(){
+  document.getElementById('searchText').classList.add('hidden');
+  const input=document.getElementById('searchInput');
+  input.classList.remove('hidden');
+  input.focus();
+}
+</script>
+
+<!-- ================= FOOTER ================= -->
+
+  <footer class="glass rounded-t-3xl shadow-sm mt- mb-12 px-6 md:px-16 lg:px-24 pt-12 pb-8">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-8">
+
+      <!-- LEFT SIDE -->
+     <div class="col-span-2 sm:col-span-1 flex flex-col gap-3">
+  <img src="imgg/Evera Development.png" alt="EMS Development" class="max-w-[150px] w-auto h-auto">
+  <p class="text-sm text-gray-500 max-w-xs">
+    Digital transformation that really works.
+  </p>
+</div>
+
+      <!-- COMPANY LINKS -->
+      <div>
+        <h3 class="font-semibold text-gray-800 mb-3">Company</h3>
+        <ul class="space-y-2 text-gray-500">
+          <li>About Us</li>
+          <li>Services</li>
+          <li>Testimonials</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+
+      <!-- NAVIGATION LINKS -->
+      <div>
+        <h3 class="font-semibold text-gray-800 mb-3">Navigation</h3>
+        <ul class="space-y-2 text-gray-500">
+          <li>Main Benefits</li>
+          <li>Our Services</li>
+          <li>Why Salesforce</li>
+          <li>Testimonials</li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div>
+        <h3 class="font-semibold text-gray-800 mb-3">Contact</h3>
+        <ul class="space-y-3 text-gray-500">
+          <li class="flex items-center gap-2"><i class="fa-regular fa-envelope text-gray-400"></i> info@azimute.com</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-gray-400"></i> +351 123 456 789</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-gray-400"></i> Lisbon, Portugal</li>
+        </ul>
+      </div>
+
+      <!-- LANGUAGE SELECT + SOCIALS -->
+      <div class="col-span-2 sm:col-span-1 flex flex-col items-start gap-6">
+      
+
+        <!-- SOCIALS -->
+<div class="flex gap-3 text-gray-600">
+  <a href="#" class="w-10 h-10 flex items-center justify-center border border-gray-200 rounded-full hover:bg-gray-50">
+    <i class="fab fa-linkedin-in text-lg"></i>
+  </a>
+  <a href="#" class="w-10 h-10 flex items-center justify-center border border-gray-200 rounded-full hover:bg-gray-50">
+    <i class="fab fa-instagram text-lg"></i>
+  </a>
+  <a href="#" class="w-10 h-10 flex items-center justify-center border border-gray-200 rounded-full hover:bg-gray-50">
+    <i class="fab fa-facebook-f text-lg"></i>
+  </a>
+  <a href="#" class="w-10 h-10 flex items-center justify-center border border-gray-200 rounded-full hover:bg-gray-50">
+    <i class="fab fa-youtube text-lg"></i>
+  </a>
+</div>
+      </div>
+    </div>
+
+    <!-- FOOTER BOTTOM -->
+    <div class="border-t border-gray-200 mt-10 pt-5 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
+      <p>© 2025 Azimute. All rights reserved.</p>
+      <div class="flex gap-5 mt-3 md:mt-0">
+        <a href="#" class="hover:text-gray-600">Terms & Conditions</a>
+        <a href="#" class="hover:text-gray-600">Privacy Policy</a>
+        <a href="#" class="hover:text-gray-600">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
